@@ -185,6 +185,7 @@ Configuration is managed through environment variables and `.env` files.
 | `AUTO_START_VALIDATOR` | `true` | Whether to start validator at boot |
 | `TERMINOLOGY_SERVER` | (validator default) | Terminology server URL, usually `https://tx.fhir.org` |
 | `TERMINOLOGY_CACHE_DIR` | `$HOME/.fhir/validator-service/terminology-cache` | Isolated terminology cache/session directory |
+| `TERMINOLOGY_LOG_PATH` | (empty) | Optional path to log terminology HTTP traffic; empty disables -txLog output |
 | `CLEAR_TERMINOLOGY_CACHE_ON_STARTUP` | `false` | Clear stale terminology state on the next validator startup |
 | `LOAD_CACHED_PACKAGES_ON_STARTUP` | `true` | Load all cached packages at startup |
 | `LOG_LEVEL` | `DEBUG` | Application logging level; override with `INFO`, `WARNING`, or another Python logging level |

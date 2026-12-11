@@ -118,6 +118,9 @@ class ValidatorEngine:
         terminology_cache_dir = getattr(self._settings, "terminology_cache_dir_path", "")
         if terminology_cache_dir:
             cmd += ["-txCache", terminology_cache_dir]
+        terminology_log_path = getattr(self._settings, "terminology_log_path_value", "")
+        if terminology_log_path:
+            cmd += ["-txLog", terminology_log_path]
         if self._settings.snomed_edition:
             cmd += ["-sct", self._settings.snomed_edition]
         if self._clear_tx_cache_next_start:

@@ -43,6 +43,12 @@ class Settings(BaseSettings):
     session by accident. Use `n/a` to disable terminology caching in the
     validator, if supported by the selected CLI version.
     """
+    terminology_log_path: str = ""
+    """Optional path for the validator CLI's HTTP terminology request/response log.
+
+    Empty disables the validator's `-txLog` output. The log contains terminology
+    request URLs, headers, bodies, response headers, and response bodies.
+    """
     clear_terminology_cache_on_startup: bool = False
     """Pass `-clear-tx-cache` on startup to discard stale terminology state."""
     snomed_edition: str | None = "us"
@@ -139,6 +145,11 @@ class Settings(BaseSettings):
         if configured:
             return str(Path(configured).expanduser())
         return str(Path.home() / ".fhir" / "validator-service" / "terminology-cache")
+
+    @property
+    def terminology_log_path_value(self) -> str:
+        configured = self.terminology_log_path.strip()
+        return str(Path(configured).expanduser()) if configured else ""
 
     @property
     def validator_extra_args_list(self) -> list[str]:

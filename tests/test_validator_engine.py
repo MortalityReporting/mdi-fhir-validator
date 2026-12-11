@@ -64,6 +64,13 @@ def test_build_command_omits_sct_flag_when_snomed_edition_unset():
     assert "-sct" not in cmd
 
 
+def test_build_command_includes_terminology_http_log_path(tmp_path):
+    log_path = tmp_path / "terminology.log"
+    engine = _bare_engine(terminology_log_path=str(log_path))
+    cmd = engine._build_command()
+    assert cmd[cmd.index("-txLog") + 1] == str(log_path)
+
+
 async def test_start_raises_fast_when_process_exits_immediately():
     engine = _engine_with_command(
         ["sh", "-c", "echo 'Error: Unable to access jarfile bogus.jar'; exit 1"],
